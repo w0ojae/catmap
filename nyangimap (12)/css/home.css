@@ -1,0 +1,92 @@
+/* ══════════════════════════════════════
+   ⓪ 메인 (인트로) 화면
+══════════════════════════════════════ */
+
+body.home-active .site-hdr{display:none}
+body.home-active main{padding-top:0}
+
+#sc-home.active{
+  height:100vh;overflow:hidden;position:relative;
+  animation:fi .25s ease;
+}
+.logo{cursor:pointer}
+
+/* 스크롤 컨테이너 */
+.home-scroll{
+  height:100vh;overflow-y:scroll;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.home-scroll::-webkit-scrollbar{display:none}
+
+.home-track{height:320vh;position:relative}
+
+.home-stage{
+  position:sticky;top:0;height:100vh;width:100%;
+  overflow:hidden;
+  background:linear-gradient(180deg,#cfe8c8 0%,#e9f3df 45%,#f6efdd 100%);
+}
+
+/* 고양이 */
+.home-cat{
+  position:absolute;left:50%;bottom:8%;
+  width:min(46vw,420px);
+  transform:translate(-50%,40px) scale(.82);
+  opacity:.15;z-index:1;
+  transition:transform .05s linear,opacity .05s linear;
+  filter:drop-shadow(0 14px 30px rgba(60,40,10,.18));
+}
+.home-cat svg{display:block;width:100%;height:auto}
+
+/* 들풀 레이어 */
+.home-grass{
+  position:absolute;bottom:-2%;z-index:2;
+  pointer-events:none;
+}
+.home-grass svg{display:block;width:100%;height:100%}
+
+.home-grass-back-l{left:-4%;width:38vw;height:62vh}
+.home-grass-back-r{right:-4%;width:38vw;height:62vh}
+.home-grass-front-l{left:-6%;width:58vw;height:88vh;z-index:3}
+.home-grass-front-r{right:-6%;width:58vw;height:88vh;z-index:3}
+
+/* 타이틀 */
+.home-title{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  z-index:4;text-align:center;pointer-events:none;
+}
+.home-title-paw{font-size:42px;margin-bottom:6px;filter:drop-shadow(0 4px 10px rgba(60,40,10,.18))}
+.home-title h1{
+  font-family:'Space Grotesk','Pretendard Variable',Pretendard,sans-serif;
+  font-size:clamp(40px,7vw,86px);font-weight:900;color:var(--dark);
+  letter-spacing:-.01em;text-shadow:0 4px 24px rgba(255,255,255,.55);
+  margin-bottom:10px;
+}
+.home-title p{
+  font-size:clamp(13px,1.6vw,17px);color:#3f5a36;
+  letter-spacing:.04em;
+}
+
+/* 스크롤 힌트 */
+.home-scroll-hint{
+  position:absolute;left:50%;bottom:36px;transform:translateX(-50%);
+  z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:#3f5a36;font-size:13px;letter-spacing:.05em;
+  transition:opacity .25s ease;
+}
+.home-hint-arrow{width:20px;height:20px;animation:homeBounce 1.6s ease-in-out infinite}
+@keyframes homeBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* 화이트 페이드 */
+.home-fade{
+  position:absolute;inset:0;z-index:5;
+  background:#fff;opacity:0;pointer-events:none;
+}
+
+/* 모바일 보정 */
+@media (max-width:760px){
+  .home-grass-back-l,.home-grass-back-r{width:48vw;height:50vh}
+  .home-grass-front-l,.home-grass-front-r{width:68vw;height:75vh}
+  .home-cat{width:62vw;bottom:6%}
+}

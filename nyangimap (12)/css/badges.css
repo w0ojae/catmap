@@ -1,0 +1,257 @@
+/* ══ ⑤ 뱃지 화면 (기본 + 확장 + 레어도) ══ */
+/* ══════════════════════════════════════
+   ⑤ 뱃지
+══════════════════════════════════════ */
+.bd-hero{
+  background:linear-gradient(160deg,#0c0b09 0%,#1B1710 100%);
+  padding:40px 32px;color:#fff;
+}
+.bd-hero-in{
+  max-width:1080px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:32px;
+}
+.bd-user{display:flex;align-items:center;gap:18px}
+.bd-ava{
+  width:76px;height:76px;border-radius:50%;background:var(--amber);
+  border:3px solid rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;font-size:38px;
+}
+.bd-nm{font-size:24px;margin-bottom:4px}
+.bd-rk{font-size:13px;color:var(--amber)}
+.bd-stats{display:flex;gap:14px;margin-top:12px}
+.bds-item{
+  background:rgba(255,255,255,.07);border-radius:10px;padding:10px 14px;text-align:center;
+}
+.bds-n{font-family:'Space Grotesk','Pretendard Variable',Pretendard,sans-serif;font-size:26px;color:var(--amber);line-height:1}
+.bds-l{font-size:11px;color:rgba(255,255,255,.4);margin-top:3px}
+
+.bd-next{text-align:right;flex-shrink:0}
+.bd-next-lbl{font-size:13px;color:rgba(255,255,255,.4);margin-bottom:8px}
+.bd-next-nm{font-size:14px;color:var(--amber);margin-bottom:10px}
+.bd-next-bar{
+  height:8px;background:rgba(255,255,255,.1);border-radius:4px;
+  width:200px;margin-left:auto;overflow:hidden;
+}
+.bd-next-fill{height:100%;background:var(--amber);border-radius:4px;width:46%}
+.bd-next-sub{font-size:12px;color:rgba(255,255,255,.3);margin-top:6px}
+
+.bd-body{max-width:1080px;margin:0 auto;padding:40px 32px 72px}
+.bd-sec-ttl{
+  font-size:12px;color:var(--muted);text-transform:uppercase;
+  letter-spacing:1px;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border);
+}
+
+.bd-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px;
+}
+.bcard{
+  background:var(--surface);border-radius:var(--r);padding:24px 18px;
+  text-align:center;box-shadow:var(--sh);border:1px solid var(--border);
+  position:relative;overflow:hidden;transition:transform .2s;
+}
+.bcard:hover{transform:translateY(-2px)}
+.bcard.locked{opacity:.55;filter:grayscale(.25)}
+.bcard.got::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--amber));
+}
+.b-emo{
+  position:relative;z-index:1;
+  width:76px;height:76px;margin:0 auto 14px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;font-style:normal;line-height:1;
+  background:radial-gradient(circle at 33% 28%,#f8ecd8 0%,#ddc4a0 55%,#ad8a5c 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.65),
+    inset 0 -5px 9px rgba(70,45,15,.30),
+    0 4px 10px rgba(0,0,0,.16);
+  transition:transform .25s ease,filter .3s ease;
+}
+.bcard:hover .b-emo{transform:translateY(-2px) scale(1.06)}
+/* 유리 광택 하이라이트 */
+.b-emo::after{
+  content:'';position:absolute;top:9%;left:16%;width:52%;height:38%;
+  border-radius:50%;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,255,255,.62),rgba(255,255,255,0) 72%);
+}
+/* 외곽 림 (레어도별 색상) */
+.b-emo::before{
+  content:'';position:absolute;inset:-4px;border-radius:50%;z-index:-1;
+  background:linear-gradient(135deg,#e0c190,#a9824f);
+}
+.b-nm{font-size:15px;color:var(--text);margin-bottom:4px}
+.b-ds{font-size:12px;color:var(--muted);line-height:1.45;margin-bottom:12px}
+.bprog{height:7px;background:var(--border);border-radius:4px;overflow:hidden}
+.bpf{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--primary),#5ea058);width:0;transition:width 1.2s ease}
+.bplb{font-size:11px;color:var(--muted);margin-top:6px}
+.stamp{
+  position:absolute;top:10px;right:10px;
+  background:var(--amber);color:#fff;font-size:9px;padding:3px 8px;border-radius:8px;
+}
+
+
+/* ══ 뱃지 확장 CSS ══ */
+.bd-filter-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:28px;padding:14px 20px;
+  background:var(--surface);border-radius:var(--r);
+  border:1px solid var(--border);box-shadow:var(--sh);
+}
+.bd-filter-lbl{font-size:14px;color:var(--text)}
+.bd-filter-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.bd-filter-right{display:flex;align-items:center;gap:10px}
+.bd-filter-cnt{font-size:13px;color:var(--muted)}
+
+.bd-cat{margin-bottom:44px}
+.bd-cat-hdr{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:18px;padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+}
+.bd-cat-ico{font-size:20px}
+.bd-cat-nm{font-size:13px;color:var(--text);font-weight:600;letter-spacing:.3px}
+.bd-cat-sub{font-size:12px;color:var(--muted);margin-left:auto}
+
+.bcard.bd-hidden{display:none}
+.bcard.locked .b-emo{filter:grayscale(.4) saturate(.75) brightness(.97)}
+
+.bd-got-tag{
+  position:absolute;top:10px;right:10px;
+  background:linear-gradient(135deg,var(--accent),var(--amber));
+  color:#fff;font-size:9px;padding:3px 8px;border-radius:8px;font-weight:600;
+}
+.bd-cat-prog{
+  font-size:11px;color:var(--muted);margin-left:auto;
+}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:32px;left:50%;transform:translateX(-50%);
+  background:var(--dark);color:#fff;padding:14px 24px;
+  border-radius:12px;font-size:14px;white-space:nowrap;z-index:3000;
+  font-family:'Pretendard Variable',Pretendard,sans-serif;animation:fi .3s ease;
+  box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none;
+}
+
+/* ══ 레어도 시스템 ══ */
+.bd-rarity{
+  display:inline-flex;align-items:center;
+  font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  padding:2px 9px;border-radius:20px;margin-bottom:9px;
+}
+.rarity-c{background:#efece7;color:#9e9080}
+.rarity-r{background:#e4f0ff;color:#1a6ecc}
+.rarity-e{background:#f3e6ff;color:#8020bb}
+.rarity-l{background:#fff8dc;color:#a07000;animation:lTagPulse 2.4s ease-in-out infinite}
+.rarity-h{
+  background:linear-gradient(90deg,#ffd6d6,#fff0c0,#d6ffd6,#c8e8ff,#e8d0ff,#ffd6d6);
+  background-size:400% 100%;color:#fff;
+  text-shadow:0 1px 3px rgba(0,0,0,.28);
+  animation:holoTagFlow 3s linear infinite;
+}
+@keyframes lTagPulse{0%,100%{opacity:1}50%{opacity:.65}}
+@keyframes holoTagFlow{from{background-position:0%}to{background-position:400%}}
+
+/* Rare — 파란 테두리 */
+.bcard.rarity-r{
+  border-color:#4DA8FF;
+  box-shadow:0 0 0 1px rgba(77,168,255,.35),0 4px 18px rgba(77,168,255,.12),var(--sh);
+}
+.bcard.rarity-r.got::before{background:linear-gradient(90deg,#4DA8FF,#80CCFF)}
+
+/* Epic — 보라 테두리 */
+.bcard.rarity-e{
+  border-color:#B468FF;
+  box-shadow:0 0 0 1px rgba(180,104,255,.38),0 4px 20px rgba(180,104,255,.16),var(--sh);
+}
+.bcard.rarity-e.got::before{background:linear-gradient(90deg,#9824D8,#DD44FF)}
+
+/* Legend — 황금 + 광택 스윕 */
+.bcard.rarity-l{
+  border-color:#FFB300;
+  box-shadow:0 0 0 1px rgba(255,179,0,.42),0 4px 22px rgba(255,179,0,.2),var(--sh);
+  overflow:hidden;
+}
+.bcard.rarity-l.got::before{background:linear-gradient(90deg,#FFD700,#FFA000)}
+.bcard.rarity-l::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:linear-gradient(108deg,transparent 38%,rgba(255,235,80,.18) 50%,transparent 62%);
+  animation:lSweep 2.6s ease-in-out infinite;
+}
+@keyframes lSweep{0%{transform:translateX(-120%)}100%{transform:translateX(230%)}}
+
+/* Holo — 레인보우 아웃라인 순환 + 프리즘 광택 */
+.bcard.rarity-h{
+  overflow:hidden;border-color:transparent;
+  animation:holoBorderCycle 5s linear infinite;
+}
+.bcard.rarity-h.got::before{
+  height:4px;
+  background:linear-gradient(90deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff,#c77dff,#ff8fab,#ff6b6b);
+  background-size:300% 100%;
+  animation:holoBar 3s linear infinite;
+}
+.bcard.rarity-h::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:linear-gradient(135deg,
+    transparent 10%,rgba(255,107,107,.05) 30%,
+    rgba(77,150,255,.05) 50%,rgba(199,125,255,.05) 70%,transparent 90%);
+  background-size:300% 300%;
+  animation:holoPrism 4s ease-in-out infinite;
+}
+@keyframes holoBorderCycle{
+  0%  {box-shadow:0 0 0 2px #ff6b6b,0 6px 22px rgba(255,107,107,.22),var(--sh)}
+  16% {box-shadow:0 0 0 2px #ffd93d,0 6px 22px rgba(255,217,61,.22),var(--sh)}
+  33% {box-shadow:0 0 0 2px #6bcb77,0 6px 22px rgba(107,203,119,.22),var(--sh)}
+  50% {box-shadow:0 0 0 2px #4d96ff,0 6px 22px rgba(77,150,255,.22),var(--sh)}
+  66% {box-shadow:0 0 0 2px #c77dff,0 6px 22px rgba(199,125,255,.22),var(--sh)}
+  83% {box-shadow:0 0 0 2px #ff8fab,0 6px 22px rgba(255,143,171,.22),var(--sh)}
+  100%{box-shadow:0 0 0 2px #ff6b6b,0 6px 22px rgba(255,107,107,.22),var(--sh)}
+}
+@keyframes holoBar{from{background-position:0%}to{background-position:300%}}
+@keyframes holoPrism{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
+
+/* ══ 메달리온 재질 — 레어도별 ══ */
+
+/* 일반 — 청동 (기본값, 위에서 정의됨) */
+
+/* 희귀 — 은 + 사파이어 */
+.rarity-r .b-emo{
+  background:radial-gradient(circle at 33% 28%,#f3f9ff 0%,#bcd9ff 55%,#5f9be8 100%);
+}
+.rarity-r .b-emo::before{background:linear-gradient(135deg,#bcdcff,#3d7fd6)}
+
+/* 영웅 — 자수정 */
+.rarity-e .b-emo{
+  background:radial-gradient(circle at 33% 28%,#f8efff 0%,#ddb8ff 55%,#9c4ce8 100%);
+}
+.rarity-e .b-emo::before{background:linear-gradient(135deg,#e2bbff,#8a2be8)}
+
+/* 전설 — 황금 + 은은한 발광 */
+.rarity-l .b-emo{
+  background:radial-gradient(circle at 33% 28%,#fff9e2 0%,#ffe08a 55%,#e8a200 100%);
+}
+.rarity-l .b-emo::before{
+  background:linear-gradient(135deg,#ffeeb0,#e89400);
+  animation:medalGlow 2.4s ease-in-out infinite;
+}
+@keyframes medalGlow{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,179,0,.5)}
+  50%{box-shadow:0 0 0 6px rgba(255,179,0,0)}
+}
+
+/* 홀로그램 — 회전하는 무지개 림 + 오팔 페이스 */
+.rarity-h .b-emo{
+  background:radial-gradient(circle at 33% 28%,#ffffff 0%,#eef1ff 45%,#dde6ff 100%);
+}
+.rarity-h .b-emo::before{
+  background:conic-gradient(from 0deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff,#c77dff,#ff8fab,#ff6b6b);
+  animation:holoRingSpin 4s linear infinite;
+}
+.rarity-h .b-emo::after{
+  background:
+    linear-gradient(140deg,rgba(255,255,255,.7),rgba(255,255,255,0) 72%),
+    linear-gradient(55deg,rgba(255,107,107,.18),rgba(77,150,255,.18),rgba(199,125,255,.18));
+}
+@keyframes holoRingSpin{to{transform:rotate(360deg)}}
